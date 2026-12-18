@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduCafe ITPLN — Menu & Pemesanan</title>
+  <style>
+    :root {
+      --navy: #0E2A5C;
+      --royal: #1B4F9C;
+      --ice: #EEF4FB;
+      --ice-soft: #F7FAFE;
+      --ice-border: #D8E6F6;
+      --white: #FFFFFF;
+      --text: #102342;
+      --muted: #52688A;
+      --ok: #12734A;
+      --ok-bg: #E8F7F0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--ice);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    .topbar {
+      background: var(--white);
+      border-bottom: 1px solid var(--ice-border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .nav-links a {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links a:hover {
+      color: var(--royal);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .search-input {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--ice-border);
+      background: var(--ice-soft);
+      color: var(--text);
+      font-size: 0.86rem;
+      min-width: 170px;
+    }
+
+    .cart-pill {
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cart-pill:hover {
+      background: var(--royal);
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--royal));
+      color: var(--white);
+      padding: 32px 16px 36px;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: 1.9rem;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: 0.96rem;
+      opacity: 0.94;
+      max-width: 560px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .hero-note {
+      background: var(--white);
+      color: var(--text);
+      border-radius: 16px;
+      padding: 16px;
+      border: 1px solid var(--ice-border);
+    }
+
+    .hero-note-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--royal);
+      margin-bottom: 4px;
+    }
+
+    .hero-note h2 {
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .hero-note p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 22px auto 0;
+      padding: 0 16px;
+    }
+
+    .section-card {
+      background: var(--white);
+      border: 1px solid var(--ice-border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .section-head h2 {
+      font-size: 1.18rem;
+      color: var(--navy);
+    }
+
+    .section-head p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 8px;
+    }
+
+    .cat-btn {
+      background: var(--ice-soft);
+      border: 1px solid var(--ice-border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .cat-btn.active,
+    .cat-btn:hover {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .cat-count {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.82;
+      margin-top: 2px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 12px;
+    }
+
+    .menu-card {
+      background: var(--ice-soft);
+      border: 1px solid var(--ice-border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--royal);
+    }
+
+    .item-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+    }
+
+    .item-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .variant-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .variant-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--white);
+      border: 1px solid var(--ice-border);
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 0.85rem;
+    }
+
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--ice);
+      border-radius: 8px;
+      padding: 2px;
+    }
+
+    .step-btn {
+      width: 26px;
+      height: 26px;
+      border: none;
+      border-radius: 6px;
+      background: var(--royal);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .step-btn:hover {
+      background: var(--navy);
+    }
+
+    .step-btn:disabled {
+      background: #B8C8DF;
+      cursor: default;
+    }
+
+    .step-val {
+      min-width: 18px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      color: var(--navy);
+    }
+
+    .floating-bar {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: 12px;
+      max-width: 680px;
+      margin: 0 auto;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 8px 24px rgba(14, 42, 92, 0.25);
+      z-index: 40;
+    }
+
+    .floating-info {
+      font-size: 0.88rem;
+    }
+
+    .floating-info strong {
+      display: block;
+      font-size: 0.98rem;
+    }
+
+    .floating-btn {
+      background: var(--white);
+      color: var(--navy);
+      border: none;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 35, 66, 0.48);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 0;
+    }
+
+    .overlay.open {
+      display: flex;
+    }
+
+    @media (min-width: 680px) {
+      .overlay {
+        align-items: center;
+        padding: 16px;
+      }
+    }
+
+    .sheet {
+      background: var(--white);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 18px;
+    }
+
+    @media (min-width: 680px) {
+      .sheet {
+        border-radius: 18px;
+      }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .sheet-head h2 {
+      font-size: 1.15rem;
+      color: var(--navy);
+    }
+
+    .close-btn {
+      background: var(--ice);
+      color: var(--navy);
+      border: none;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--ice-soft);
+      border: 1px solid var(--ice-border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.88rem;
+    }
+
+    .empty-msg {
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 8px 0;
+    }
+
+    .choice-group {
+      margin-bottom: 12px;
+    }
+
+    .choice-label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .choice-btn {
+      background: var(--ice-soft);
+      border: 1.5px solid var(--ice-border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .choice-btn.active {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+
+    .field {
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--ice-border);
+      font-size: 0.9rem;
+    }
+
+    .qris-box {
+      display: none;
+      background: var(--ice-soft);
+      border: 1px solid var(--ice-border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .qris-box.show {
+      display: block;
+    }
+
+    .qris-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--navy);
+      padding: 10px 0;
+      border-top: 1px solid var(--ice-border);
+      margin-top: 6px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--navy);
+      color: var(--white);
+      border: none;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background: var(--royal);
+    }
+
+    .success-box {
+      display: none;
+      background: var(--ok-bg);
+      border: 1px solid #B7E4CC;
+      color: var(--ok);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+    }
+
+    .success-box.show {
+      display: block;
+    }
+
+    footer {
+      max-width: 1120px;
+      margin: 20px auto 0;
+      padding: 12px 16px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">EduCafe ITPLN</a>
+      <div class="nav-links">
+        <a href="#kategori">Kategori</a>
+        <a href="#menu">Menu</a>
+      </div>
+      <div class="top-actions">
+        <input class="search-input" type="search" id="searchInput" placeholder="Cari menu..." aria-label="Cari menu" />
+        <button type="button" class="cart-pill" id="openCartTop">Keranjang (<span id="topCount">0</span>)</button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-badge">EduCafe ITPLN</span>
+        <h1>Teman Ngopi & Nyemil di Sela Kelas</h1>
+        <p>Dari espresso yang bikin melek sampai waffle hangat buat santai bareng teman. Pilih menu favoritmu dengan mudah, atur jumlahnya, lalu tentukan ambil di tempat atau diantar.</p>
+        <div class="hero-cta">
+          <a class="btn-white" href="#menu">Pilih Menu Sekarang</a>
+          <button type="button" class="btn-ghost" id="openCartHero">Cek Keranjang</button>
+        </div>
+      </div>
+      <div class="hero-note">
+        <div class="hero-note-label">Pemesanan Praktis</div>
+        <h2>Pesan Cepat Tanpa Ribet</h2>
+        <p>Gunakan tombol <strong>- 0 +</strong> pada setiap menu, cek rincian di keranjang, lalu pilih pembayaran <strong>Cash</strong> atau <strong>QRIS (simulasi)</strong>.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section-card" id="kategori">
+      <div class="section-head">
+        <h2>Kategori Menu</h2>
+        <p>Pilih kategori untuk langsung menyaring menu</p>
+      </div>
+      <div class="cat-grid" id="catGrid"></div>
+    </section>
+
+    <section class="section-card" id="menu">
+      <div class="section-head">
+        <h2>Daftar Menu</h2>
+        <p id="menuInfo">Menampilkan semua menu</p>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    EduCafe ITPLN — Teman segar aktivitas kampus.
+  </footer>
+
+  <div class="floating-bar">
+    <div class="floating-info">
+      <span id="barCount">0 item dipilih</span>
+      <strong id="barTotal">Rp 0</strong>
+    </div>
+    <button type="button" class="floating-btn" id="openCartBar">Lihat Keranjang</button>
+  </div>
+
+  <div class="overlay" id="cartOverlay" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="sheet-head">
+        <h2 id="cartTitle">Keranjang Pesanan</h2>
+        <button type="button" class="close-btn" id="closeCartBtn">Tutup</button>
+      </div>
+
+      <div class="cart-items" id="cartItems">
+        <p class="empty-msg">Belum ada menu yang dipilih.</p>
+      </div>
+
+      <div class="field">
+        <label for="customerName">Nama Pemesan</label>
+        <input type="text" id="customerName" placeholder="Contoh: Raka" />
+      </div>
+
+      <div class="choice-group">
+        <span class="choice-label">Metode Pengambilan</span>
+        <div class="choice-row">
+          <button type="button" class="choice-btn active" id="optPickup" data-fulfill="Ambil di Tempat">Ambil di Tempat</button>
+          <button type="button" class="choice-btn" id="optDelivery" data-fulfill="Diantar">Diantar</button>
+        </div>
+      </div>
+
+      <div class="field" id="deliveryField" style="display:none;">
+        <label for="deliveryNote">Lokasi Pengantaran</label>
+        <input type="text" id="deliveryNote" placeholder="Contoh: Gedung A, Ruang 302" />
+      </div>
+
+      <div class="choice-group">
+        <span class="choice-label">Metode Pembayaran</span>
+        <div class="choice-row">
+          <button type="button" class="choice-btn active" id="optCash" data-pay="Cash">Cash</button>
+          <button type="button" class="choice-btn" id="optQris" data-pay="QRIS">QRIS</button>
+        </div>
+      </div>
+
+      <div class="qris-box" id="qrisBox">
+        <svg width="150" height="150" viewBox="0 0 150 150" role="img" aria-label="QRIS Simulasi EduCafe ITPLN" style="background:#FFFFFF;border:1px solid #D8E6F6;border-radius:10px;padding:6px;">
+          <rect x="8" y="8" width="38" height="38" fill="#0E2A5C"/>
+          <rect x="14" y="14" width="26" height="26" fill="#FFFFFF"/>
+          <rect x="20" y="20" width="14" height="14" fill="#0E2A5C"/>
+          <rect x="104" y="8" width="38" height="38" fill="#0E2A5C"/>
+          <rect x="110" y="14" width="26" height="26" fill="#FFFFFF"/>
+          <rect x="116" y="20" width="14" height="14" fill="#0E2A5C"/>
+          <rect x="8" y="104" width="38" height="38" fill="#0E2A5C"/>
+          <rect x="14" y="110" width="26" height="26" fill="#FFFFFF"/>
+          <rect x="20" y="116" width="14" height="14" fill="#0E2A5C"/>
+          <rect x="56" y="14" width="10" height="10" fill="#0E2A5C"/>
+          <rect x="74" y="14" width="10" height="10" fill="#0E2A5C"/>
+          <rect x="56" y="34" width="18" height="10" fill="#1B4F9C"/>
+          <rect x="82" y="34" width="10" height="18" fill="#0E2A5C"/>
+          <rect x="14" y="58" width="14" height="10" fill="#0E2A5C"/>
+          <rect x="36" y="58" width="22" height="10" fill="#1B4F9C"/>
+          <rect x="68" y="58" width="12" height="12" fill="#0E2A5C"/>
+          <rect x="92" y="58" width="18" height="10" fill="#0E2A5C"/>
+          <rect x="120" y="58" width="14" height="14" fill="#1B4F9C"/>
+          <rect x="14" y="78" width="22" height="12" fill="#1B4F9C"/>
+          <rect x="46" y="78" width="12" height="18" fill="#0E2A5C"/>
+          <rect x="68" y="80" width="20" height="10" fill="#1B4F9C"/>
+          <rect x="98" y="78" width="12" height="18" fill="#0E2A5C"/>
+          <rect x="120" y="82" width="16" height="10" fill="#0E2A5C"/>
+          <rect x="56" y="108" width="14" height="12" fill="#0E2A5C"/>
+          <rect x="78" y="104" width="16" height="10" fill="#1B4F9C"/>
+          <rect x="104" y="108" width="12" height="14" fill="#0E2A5C"/>
+          <rect x="124" y="108" width="14" height="14" fill="#1B4F9C"/>
+          <rect x="56" y="128" width="26" height="10" fill="#1B4F9C"/>
+          <rect x="92" y="128" width="14" height="10" fill="#0E2A5C"/>
+          <rect x="116" y="128" width="22" height="10" fill="#0E2A5C"/>
+        </svg>
+        <div class="qris-note"><strong>QRIS Simulasi</strong> — Hanya tampilan contoh untuk demo website (bukan kode pembayaran asli).</div>
+      </div>
+
+      <div class="total-row">
+        <span>Total</span>
+        <span id="cartTotal">Rp 0</span>
+      </div>
+
+      <button type="button" class="submit-btn" id="confirmOrderBtn">Buat Ringkasan Pesanan</button>
+      <div class="success-box" id="successBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const MENU_DATA = [
+      { id: "tubruk", category: "Coffee", name: "Tubruk", desc: "Kopi tubruk klasik dengan aroma mantap.", variants: [{ label: "Iced", price: 7000 }, { label: "Hot", price: 6000 }] },
+      { id: "espresso", category: "Coffee", name: "Espresso Single Shot", desc: "Satu shot pekat untuk penambah semangat.", variants: [{ label: "Iced", price: 13000 }, { label: "Hot", price: 11000 }, { label: "1 Liter", price: 60000 }] },
+      { id: "americano", category: "Coffee", name: "Americano", desc: "Ringan, segar, dan pas diminum kapan saja.", variants: [{ label: "Iced", price: 17000 }, { label: "1 Liter", price: 80000 }] },
+      { id: "berrycano", category: "Coffee", name: "Berrycano", desc: "Perpaduan kopi dengan sentuhan buah beri segar.", variants: [{ label: "Iced", price: 17000 }, { label: "1 Liter", price: 80000 }] },
+      { id: "orangecano", category: "Coffee", name: "Orangecano", desc: "Segarnya jeruk berpadu dengan kopi dingin.", variants: [{ label: "Iced", price: 17000 }, { label: "1 Liter", price: 80000 }] },
+      { id: "affogato", category: "Coffee", name: "Affogato", desc: "Es krim lembut yang disiram espresso hangat.", variants: [{ label: "Regular", price: 14000 }] },
+      { id: "edu-coffee", category: "Coffee", name: "Edu Coffee", desc: "Racikan kopi andalan EduCafe ITPLN.", variants: [{ label: "Iced", price: 17000 }, { label: "Hot", price: 15000 }, { label: "1 Liter", price: 80000 }] },
+      { id: "cappuccino", category: "Coffee", name: "Cappuccino", desc: "Kopi susu seimbang dengan buih lembut.", variants: [{ label: "Iced", price: 18000 }, { label: "Hot", price: 16000 }, { label: "1 Liter", price: 85000 }] },
+      { id: "caffe-latte", category: "Coffee", name: "Caffe Latte", desc: "Creamy dan ringan untuk teman nugas.", variants: [{ label: "Iced", price: 18000 }, { label: "Hot", price: 16000 }, { label: "1 Liter", price: 85000 }] },
+      { id: "butterscotch-latte", category: "Coffee", name: "Butterscotch Latte", desc: "Manis gurih butterscotch yang lembut.", variants: [{ label: "Iced", price: 20000 }, { label: "Hot", price: 18000 }, { label: "1 Liter", price: 95000 }] },
+      { id: "vanilla-latte", category: "Coffee", name: "Vanilla Latte", desc: "Aroma vanilla harum berpadu kopi susu.", variants: [{ label: "Iced", price: 20000 }, { label: "Hot", price: 18000 }, { label: "1 Liter", price: 95000 }] },
+      { id: "spanish-latte", category: "Coffee", name: "Spanish Latte", desc: "Kopi susu creamy dengan manis yang pas.", variants: [{ label: "Iced", price: 20000 }, { label: "Hot", price: 18000 }, { label: "1 Liter", price: 95000 }] },
+      { id: "moccacino-latte", category: "Coffee", name: "Moccacino Latte", desc: "Paduan cokelat dan kopi yang akrab di lidah.", variants: [{ label: "Iced", price: 20000 }, { label: "Hot", price: 18000 }, { label: "1 Liter", price: 95000 }] },
+      { id: "salted-caramel-latte", category: "Coffee", name: "Salted Caramel Latte", desc: "Karamel manis dengan sentuhan gurih ringan.", variants: [{ label: "Iced", price: 20000 }, { label: "Hot", price: 18000 }, { label: "1 Liter", price: 95000 }] },
+      { id: "mont-blanc", category: "Coffee", name: "Mont Blanc", desc: "Minuman kopi spesial dengan rasa lembut.", variants: [{ label: "Regular", price: 22000 }] },
+      { id: "caramel-macchiato", category: "Coffee", name: "Caramel Macchiato", desc: "Manis karamel berlapis susu dan espresso.", variants: [{ label: "Regular", price: 24000 }] },
+      { id: "butterscotch-sea-salt", category: "Coffee", name: "Butterscotch Sea Salt", desc: "Creamy manis gurih dengan sentuhan sea salt.", variants: [{ label: "Regular", price: 24000 }] },
+      { id: "matcha-latte", category: "Non Coffee", name: "Matcha Latte", desc: "Lembutnya matcha berpadu susu segar.", variants: [{ label: "Iced", price: 17000 }, { label: "Hot", price: 15000 }, { label: "1 Liter", price: 80000 }] },
+      { id: "red-velvet-latte", category: "Non Coffee", name: "Red Velvet Latte", desc: "Manis creamy dengan warna khas red velvet.", variants: [{ label: "Iced", price: 17000 }, { label: "Hot", price: 15000 }, { label: "1 Liter", price: 80000 }] },
+      { id: "choco-latte", category: "Non Coffee", name: "Choco Latte", desc: "Cokelat nikmat yang cocok hangat maupun dingin.", variants: [{ label: "Iced", price: 17000 }, { label: "Hot", price: 15000 }, { label: "1 Liter", price: 80000 }] },
+      { id: "taro-latte", category: "Non Coffee", name: "Taro Latte", desc: "Rasa talas lembut dan manis yang menenangkan.", variants: [{ label: "Iced", price: 17000 }, { label: "Hot", price: 15000 }, { label: "1 Liter", price: 80000 }] },
+      { id: "cookies-cream", category: "Non Coffee", name: "Cookies & Cream", desc: "Susu creamy dengan cita rasa biskuit favorit.", variants: [{ label: "Iced", price: 17000 }, { label: "1 Liter", price: 80000 }] },
+      { id: "lemon-tea", category: "Tea", name: "Lemon Tea", desc: "Teh segar dengan perasan lemon ringan.", variants: [{ label: "Regular", price: 9000 }] },
+      { id: "lychee-tea", category: "Tea", name: "Lychee Tea", desc: "Teh manis segar dengan aroma leci.", variants: [{ label: "Regular", price: 9000 }] },
+      { id: "thai-tea", category: "Tea", name: "Thai Tea", desc: "Teh Thailand creamy yang kaya rasa.", variants: [{ label: "Regular", price: 17000 }] },
+      { id: "croissant-butter", category: "Pastry", name: "Croissant Butter", desc: "Renyah berlapis dengan aroma butter.", variants: [{ label: "Regular", price: 11000 }] },
+      { id: "croissant-cheese", category: "Pastry", name: "Croissant Cheese", desc: "Croissant gurih dengan isian keju.", variants: [{ label: "Regular", price: 15000 }] },
+      { id: "croissant-almond", category: "Pastry", name: "Croissant Almond", desc: "Renyah di luar dengan taburan almond.", variants: [{ label: "Regular", price: 17000 }] },
+      { id: "danish-chocolate", category: "Pastry", name: "Danish Chocolate", desc: "Pastry lembut dengan manisnya cokelat.", variants: [{ label: "Regular", price: 15000 }] },
+      { id: "korean-cheese", category: "Bread", name: "Korean Cheese", desc: "Roti lembut dengan rasa keju gurih.", variants: [{ label: "Regular", price: 9000 }] },
+      { id: "cheese-cake", category: "Bread", name: "Cheese Cake", desc: "Manis lembut dengan sentuhan keju.", variants: [{ label: "Regular", price: 9000 }] },
+      { id: "abon", category: "Bread", name: "Abon", desc: "Roti gurih dengan taburan abon.", variants: [{ label: "Regular", price: 9000 }] },
+      { id: "almond", category: "Bread", name: "Almond", desc: "Roti empuk dengan rasa almond ringan.", variants: [{ label: "Regular", price: 9000 }] },
+      { id: "nugget-sosis", category: "Bread", name: "Nugget Sosis", desc: "Pilihan roti gurih yang mengenyangkan.", variants: [{ label: "Regular", price: 9000 }] },
+      { id: "coffee-bread", category: "Bread", name: "Coffee", desc: "Roti lembut dengan wangi kopi.", variants: [{ label: "Regular", price: 9000 }] },
+      { id: "waffle-caramel", category: "Waffle", name: "Caramel", desc: "Waffle hangat dengan saus karamel.", variants: [{ label: "Regular", price: 12000 }] },
+      { id: "waffle-chocolate", category: "Waffle", name: "Chocolate", desc: "Waffle lembut dengan topping cokelat.", variants: [{ label: "Regular", price: 12000 }] },
+      { id: "waffle-strawberry", category: "Waffle", name: "Strawberry", desc: "Manis segar dengan saus stroberi.", variants: [{ label: "Regular", price: 12000 }] },
+      { id: "waffle-pistachio", category: "Waffle", name: "Pistachio", desc: "Waffle dengan rasa kacang pistachio.", variants: [{ label: "Regular", price: 13000 }] },
+      { id: "matcha-cheese", category: "Pudding", name: "Matcha Cheese", desc: "Pudding lembut rasa matcha dan keju.", variants: [{ label: "Regular", price: 10000 }] },
+      { id: "chocolate-cheese", category: "Pudding", name: "Chocolate Cheese", desc: "Pudding cokelat dengan sentuhan keju.", variants: [{ label: "Regular", price: 10000 }] },
+      { id: "addon-espresso", category: "Add On", name: "Espresso Single Shot", desc: "Tambahan satu shot espresso.", variants: [{ label: "Add On", price: 5000 }] },
+      { id: "addon-whip", category: "Add On", name: "Whip Cream", desc: "Tambahan krim lembut di atas minuman.", variants: [{ label: "Add On", price: 5000 }] },
+      { id: "addon-oreo", category: "Add On", name: "Crumble Oreo", desc: "Taburan remahan biskuit renyah.", variants: [{ label: "Add On", price: 3000 }] },
+      { id: "addon-lychee", category: "Add On", name: "Lychee", desc: "Tambahan topping buah leci segar.", variants: [{ label: "Add On", price: 3000 }] },
+      { id: "addon-ice-cream", category: "Add On", name: "Ice Cream", desc: "Satu scoop es krim lembut.", variants: [{ label: "Add On", price: 3000 }] },
+      { id: "addon-up-size", category: "Add On", name: "Up Size", desc: "Ubah ukuran minuman menjadi lebih besar.", variants: [{ label: "Add On", price: 5000 }] },
+      { id: "air-mineral", category: "Bottle", name: "Air Mineral", desc: "Air mineral botol praktis.", variants: [{ label: "Bottle", price: 6000 }] }
+    ];
+
+    const CATEGORIES = ["Semua", "Coffee", "Non Coffee", "Tea", "Pastry", "Bread", "Waffle", "Pudding", "Add On", "Bottle"];
+    let activeCategory = "Semua";
+    let searchQuery = "";
+    let fulfillMethod = "Ambil di Tempat";
+    let payMethod = "Cash";
+    const cart = new Map();
+
+    const formatRp = (num) => "Rp " + num.toLocaleString("id-ID");
+
+    function getQty(key) {
+      return cart.has(key) ? cart.get(key).qty : 0;
+    }
+
+    function updateItemQty(entry, delta) {
+      const current = cart.get(entry.key);
+      const nextQty = (current ? current.qty : 0) + delta;
+      if (nextQty <= 0) {
+        cart.delete(entry.key);
+      } else {
+        cart.set(entry.key, { ...entry, qty: nextQty });
+      }
+      renderMenu();
+      renderCart();
+      updateSummaryBar();
+    }
+
+    function renderCategories() {
+      const grid = document.getElementById("catGrid");
+      grid.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const count = cat === "Semua"
+          ? MENU_DATA.length
+          : MENU_DATA.filter((m) => m.category === cat).length;
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-btn" + (cat === activeCategory ? " active" : "");
+        btn.innerHTML = `${cat}<span class="cat-count">${count} item</span>`;
+        btn.onclick = () => {
+          activeCategory = cat;
+          renderCategories();
+          renderMenu();
+        };
+        grid.appendChild(btn);
+      });
+    }
+
+    function renderMenu() {
+      const grid = document.getElementById("menuGrid");
+      const info = document.getElementById("menuInfo");
+      grid.innerHTML = "";
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = MENU_DATA.filter((item) => {
+        const matchCat = activeCategory === "Semua" || item.category === activeCategory;
+        const matchSearch = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q) ||
+          item.variants.some((v) => v.label.toLowerCase().includes(q));
+        return matchCat && matchSearch;
+      });
+
+      info.textContent = `Menampilkan ${filtered.length} menu` + (activeCategory !== "Semua" ? ` · ${activeCategory}` : "");
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '<p class="empty-msg">Menu tidak ditemukan. Coba kata kunci atau kategori lain.</p>';
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "menu-card";
+
+        const rows = item.variants.map((v) => {
+          const key = `${item.id}__${v.label}`;
+          const qty = getQty(key);
+          return `
+            <div class="variant-row">
+              <span>${v.label} · <strong>${formatRp(v.price)}</strong></span>
+              <div class="stepper">
+                <button type="button" class="step-btn" data-action="minus" data-key="${key}" data-name="${item.name}" data-variant="${v.label}" data-price="${v.price}" ${qty === 0 ? "disabled" : ""}>−</button>
+                <span class="step-val">${qty}</span>
+                <button type="button" class="step-btn" data-action="plus" data-key="${key}" data-name="${item.name}" data-variant="${v.label}" data-price="${v.price}">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        card.innerHTML = `
+          <div>
+            <div class="tag">${item.category}</div>
+            <div class="item-title">${item.name}</div>
+            <div class="item-desc">${item.desc}</div>
+            <div class="variant-list">${rows}</div>
+          </div>
+        `;
+
+        card.querySelectorAll(".step-btn").forEach((btn) => {
+          btn.onclick = () => {
+            const delta = btn.dataset.action === "plus" ? 1 : -1;
+            updateItemQty({
+              key: btn.dataset.key,
+              name: btn.dataset.name,
+              variant: btn.dataset.variant,
+              price: Number(btn.dataset.price)
+            }, delta);
+          };
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function updateSummaryBar() {
+      let totalQty = 0;
+      let totalPrice = 0;
+      cart.forEach((item) => {
+        totalQty += item.qty;
+        totalPrice += item.price * item.qty;
+      });
+      document.getElementById("topCount").textContent = String(totalQty);
+      document.getElementById("barCount").textContent = `${totalQty} item dipilih`;
+      document.getElementById("barTotal").textContent = formatRp(totalPrice);
+      document.getElementById("cartTotal").textContent = formatRp(totalPrice);
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cartItems");
+      if (cart.size === 0) {
+        box.innerHTML = '<p class="empty-msg">Belum ada menu yang dipilih.</p>';
+        return;
+      }
+
+      box.innerHTML = "";
+      cart.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "cart-row";
+        row.innerHTML = `
+          <div>
+            <strong>${item.name}</strong> (${item.variant})
+            <div style="font-size:0.8rem;color:var(--muted);">${formatRp(item.price)} × ${item.qty} = <strong>${formatRp(item.price * item.qty)}</strong></div>
+          </div>
+          <div class="stepper">
+            <button type="button" class="step-btn" data-action="minus">−</button>
+            <span class="step-val">${item.qty}</span>
+            <button type="button" class="step-btn" data-action="plus">+</button>
+          </div>
+        `;
+        const btns = row.querySelectorAll(".step-btn");
+        btns[0].onclick = () => updateItemQty(item, -1);
+        btns[1].onclick = () => updateItemQty(item, 1);
+        box.appendChild(row);
+      });
+    }
+
+    const overlay = document.getElementById("cartOverlay");
+    function openCart() {
+      renderCart();
+      updateSummaryBar();
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+    }
+    function closeCart() {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("openCartTop").onclick = openCart;
+    document.getElementById("openCartHero").onclick = openCart;
+    document.getElementById("openCartBar").onclick = openCart;
+    document.getElementById("closeCartBtn").onclick = closeCart;
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeCart();
+    });
+
+    const optPickup = document.getElementById("optPickup");
+    const optDelivery = document.getElementById("optDelivery");
+    const deliveryField = document.getElementById("deliveryField");
+
+    function setFulfill(method) {
+      fulfillMethod = method;
+      optPickup.classList.toggle("active", method === "Ambil di Tempat");
+      optDelivery.classList.toggle("active", method === "Diantar");
+      deliveryField.style.display = method === "Diantar" ? "block" : "none";
+    }
+    optPickup.onclick = () => setFulfill("Ambil di Tempat");
+    optDelivery.onclick = () => setFulfill("Diantar");
+
+    const optCash = document.getElementById("optCash");
+    const optQris = document.getElementById("optQris");
+    const qrisBox = document.getElementById("qrisBox");
+
+    function setPay(method) {
+      payMethod = method;
+      optCash.classList.toggle("active", method === "Cash");
+      optQris.classList.toggle("active", method === "QRIS");
+      qrisBox.classList.toggle("show", method === "QRIS");
+    }
+    optCash.onclick = () => setPay("Cash");
+    optQris.onclick = () => setPay("QRIS");
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderMenu();
+    });
+
+    document.getElementById("confirmOrderBtn").onclick = () => {
+      const successBox = document.getElementById("successBox");
+      if (cart.size === 0) {
+        successBox.classList.remove("show");
+        alert("Pilih minimal satu menu terlebih dahulu.");
+        return;
+      }
+
+      const name = document.getElementById("customerName").value.trim() || "Pelanggan";
+      const lokasi = document.getElementById("deliveryNote").value.trim();
+      let total = 0;
+      const itemsHtml = [];
+
+      cart.forEach((item) => {
+        const sub = item.price * item.qty;
+        total += sub;
+        itemsHtml.push(`<li>${item.name} (${item.variant}) × ${item.qty} — ${formatRp(sub)}</li>`);
+      });
+
+      const lokasiText = fulfillMethod === "Diantar"
+        ? ` (${lokasi || "lokasi belum diisi"})`
+        : "";
+
+      const payText = payMethod === "QRIS" ? "QRIS (simulasi)" : "Cash";
+
+      successBox.innerHTML = `
+        <strong>Ringkasan pesanan siap!</strong><br/>
+        Pemesan: ${name}<br/>
+        Pengambilan: ${fulfillMethod}${lokasiText}<br/>
+        Pembayaran: ${payText}<br/>
+        <ul style="margin:6px 0 6px 18px;">${itemsHtml.join("")}</ul>
+        <strong>Total: ${formatRp(total)}</strong>
+      `;
+      successBox.classList.add("show");
+    };
+
+    renderCategories();
+    renderMenu();
+    renderCart();
+    updateSummaryBar();
+  </script>
+</body>
+</html>
